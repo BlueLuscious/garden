@@ -27,8 +27,7 @@ language, and relationship between this registry and product-owned species regis
     those applications.
 -   **Branding:** Short, scientific, memorable and appropriate for a
     software product.
--   **Species Mapping:** Available for future meaningful internal
-    identities; none is currently canonical.
+-   **Species Mapping:** [Lilium Species Registry](../products/lilium/species-registry.md)
 
 ### Protea
 
@@ -46,8 +45,7 @@ language, and relationship between this registry and product-owned species regis
     component families, behavioural or structural variants, and multiple presentations without
     losing their common contracts.
 -   **Branding:** Short, scientific, memorable and appropriate for a software product.
--   **Species Mapping:** Available for future meaningful internal identities; none is currently
-    canonical.
+-   **Species Mapping:** [Protea Species Registry](../products/protea/species-registry.md)
 
 ### Aster
 
@@ -67,7 +65,24 @@ language, and relationship between this registry and product-owned species regis
     coherent collections.
 -   **Branding:** Short, scientific, memorable and directly associated with a simple,
     recognisable visual form.
--   **Species Mapping:** Species of *Aster* may identify official Aster icon collections.
+-   **Species Mapping:** [Aster Species Registry](../products/aster/species-registry.md)
+
+### Parnassia
+
+-   **Status:** Used
+-   **Assigned Project:** Host-agnostic animation library
+-   **Taxonomic Rank:** Genus
+-   **Family:** Celastraceae
+-   **Reference Species Count:** 56 accepted species
+-   **Taxonomic Reference:** [Kew Plants of the World Online](https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A30003318-2)
+-   **Meaning:** Timing, sequence and coordination of movement.
+-   **Suitable For:** Portable animation and the composition of movement over time.
+-   **Reason:** Successive stamen movement is characteristic of *Parnassia*. Stamens move into
+    position one at a time during flowering, with timing that can vary by species. The sequence
+    gives the library a botanical reference for organising movement over time across different
+    hosts. See the [comparative study of stamen movement](https://doi.org/10.1111/jse.13184).
+-   **Branding:** Distinctive, memorable and evocative of choreographed movement.
+-   **Species Mapping:** [Parnassia Species Registry](../products/parnassia/species-registry.md)
 
 ### Flora
 
@@ -84,7 +99,7 @@ language, and relationship between this registry and product-owned species regis
     those independent projects. The name therefore describes Flora's ecosystem-wide scope rather
     than a particular implementation technology or command set.
 -   **Branding:** Short, botanical and immediately connected to Garden as a collective ecosystem.
--   **Species Mapping:** Not applicable because Flora is not a genus.
+-   **Species Mapping:** [Flora Species Registry](../products/flora/species-registry.md)
 -   **Exception:** Accepted outside the default genus-to-product convention because the collective
     botanical meaning is the architectural reason for the product's identity.
 

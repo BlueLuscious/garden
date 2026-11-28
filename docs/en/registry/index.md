@@ -34,6 +34,7 @@ species registry:
 | Aster | [Aster Species Registry](../products/aster/species-registry.md) |
 | Lilium | [Lilium Species Registry](../products/lilium/species-registry.md) |
 | Protea | [Protea Species Registry](../products/protea/species-registry.md) |
+| Parnassia | [Parnassia Species Registry](../products/parnassia/species-registry.md) |
 | Flora | [Flora Species Registry](../products/flora/species-registry.md), explicitly not applicable |
 
 ### Taxonomic integrity

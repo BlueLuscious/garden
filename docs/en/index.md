@@ -18,6 +18,7 @@ Policy acceptance is distinct from product adoption and automated enforcement.
 | [Lilium](products/lilium/index.md) | Frontend framework | Active project with evolving architecture. |
 | [Protea](products/protea/index.md) | UI component library | Active product direction with evolving architecture. |
 | [Aster](products/aster/index.md) | Portable icon platform | Active project with published Core, Icons, SVG and CLI packages, plus private Import. |
+| [Parnassia](products/parnassia/index.md) | Host-agnostic animation library | Accepted product direction. Package names, contracts and implementation remain proposed. |
 | [Flora](products/flora/index.md) | Headless multi-ecosystem CLI platform | Accepted product direction; implementation and plugin ABI remain future work. |
 
 The [Garden ecosystem](ecosystem.md) defines the principles shared by these projects.
@@ -57,8 +58,8 @@ remains authoritative for implemented Aster behaviour.
 | Provisional | A likely name or package boundary that may change without compatibility impact. |
 | Deferred | Work intentionally postponed until an explicit trigger exists. |
 
-Project identity can be accepted while its package layout, ABI, or implementation remains
-proposed. Flora currently uses this distinction.
+Project identity can be accepted while its package layout, interfaces or implementation remain
+proposed. Parnassia and Flora use this distinction.
 
 ## Botanical naming authority
 

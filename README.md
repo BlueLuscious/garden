@@ -16,6 +16,7 @@ owned by each product repository.
 - [Aster](docs/en/products/aster/index.md)
 - [Flora](docs/en/products/flora/index.md)
 - [Lilium](docs/en/products/lilium/index.md)
+- [Parnassia](docs/en/products/parnassia/index.md)
 - [Protea](docs/en/products/protea/index.md)
 
 Documentation is organised under `docs/<locale>/`. English is currently the canonical locale;
