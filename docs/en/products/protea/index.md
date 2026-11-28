@@ -1,54 +1,48 @@
 # Protea
 
-Status: **Active product direction; architecture evolving**
+Status: **Active project with private headless packages implemented in development source**
 
-Protea is Garden's UI component library. It should provide reusable component models, behaviour,
-interaction, accessibility, composition, and optional presentation while remaining independent
-from Lilium, framework-specific runtimes, and mandatory icon or motion systems.
+Protea is Garden's standalone UI component library. It provides reusable component models and
+behaviour through a framework-neutral foundation. Its broader direction includes accessible
+interaction, composition and optional presentation through concrete hosts.
 
-Protea may use a headless core and framework-neutral primitives internally, but headlessness is an
-architectural foundation rather than the product identity. The product is the complete component
-library: shared foundations, component families, behavioural variants, optional presentation, and
-adapters for concrete consumer environments.
+The headless packages support the broader component library. Applications and optional hosts
+compose that behaviour without making a particular renderer, framework, icon library or motion
+engine a dependency of the model.
 
-The [Garden Genus Registry](../../registry/genera.md) owns the *Protea* product assignment. Any
+The [Garden Genus Registry](../../registry/genera.md#protea) owns the *Protea* product assignment. Any
 future internal species identity belongs to the [Protea Species Registry](species-registry.md).
 
 ## Responsibility
 
-Protea may own:
-
-- framework-neutral core primitives and shared component contracts;
-- reusable component families such as buttons, sidebars, dialogs, menus, and related UI types;
-- behavioural or structural variants within a component family;
-- state and interaction models;
-- accessibility behaviour and guarantees;
-- component composition conventions;
-- optional design tokens, styles, and default templates kept distinct from behavioural identity;
-- framework-specific adapters and wrappers.
-
-Its component model should preserve a conceptual progression:
-
-```text
-Shared component foundation
-`-- component family
-    `-- behavioural or structural variant
-        `-- optional presentation style
-```
-
-A sidebar family may, for example, have static and floating variants. This progression does not
-establish implementation classes or require an inheritance hierarchy. Choose composition or
-inheritance according to real responsibilities and the
+Protea owns its component contracts and reusable behaviour. Models expose logical state under
+their selected state authority. Concrete hosts own rendering, layout, interaction and
+accessibility for their chosen environment. Shared foundations support different families and
+justified behavioural or structural variants. Presentation can vary independently. Composition
+and inheritance follow the
 [shared architecture rules](../../project-rules.md#responsibilities-layers-and-dependencies).
 
-A presentation such as `Default`, `Minimal`, or `Glass` does not require a new behavioural class
-merely because its visual treatment differs. Types and variants describe component identity or
-behaviour; styles describe presentation unless a concrete design requirement proves otherwise.
+[Sidebar's current model](https://github.com/BlueLuscious/protea/blob/master/docs/en/packages/components/components/sidebar/index.md#supported-cases-and-independent-axes)
+represents changeable logical presence. A host can position the region as fixed or floating and
+apply its own visibility and interaction policy. Both positions are compatible with a region that
+opens and closes. A permanently present region remains a separate design case.
 
-This structure reflects Protea's botanical identity: the genus is notably variable in form while
-retaining a shared identity. Protea uses that idea to describe component families that grow from
-common contracts into multiple specialised forms without making any single rendering, framework,
-or style the definition of the component.
+## Implemented in development source
+
+Protea's [package guide](https://github.com/BlueLuscious/protea/blob/master/docs/en/packages/index.md)
+owns its current package and distribution details. Both workspace packages are implemented,
+private and unpublished.
+
+| Package | Implemented responsibility |
+| --- | --- |
+| `@luscious-garden/protea-core` | Definition-based component construction, independent lifetimes and cleanup. |
+| `@luscious-garden/protea-components` | Headless Button, Modal, Select, Sidebar, Switch and Tabs models. It also provides reusable activation, opening and checked-state capabilities. |
+
+Protea's [local web example](https://github.com/BlueLuscious/protea/blob/master/examples/web/README.md)
+connects the models to native HTML. Its bindings and interaction evidence are scoped to the
+example. The conditions for distributing host bindings and claiming support for specific
+environments belong to the
+[Protea integration guide](https://github.com/BlueLuscious/protea/blob/master/docs/en/project/integration-boundaries.md).
 
 ## Non-goals
 
@@ -63,8 +57,8 @@ Protea is not:
 
 ## Lilium integration
 
-Protea remains a standalone product. A Lilium-specific adapter may make Protea components feel
-native through public Lilium contracts:
+Protea remains a standalone product. A future Lilium adapter could present Protea components
+through public Lilium contracts:
 
 ```text
 Future Protea Lilium adapter ----> Protea public contracts
@@ -77,26 +71,21 @@ through the consumer's native model without redefining Protea's component contra
 
 ## Aster integration
 
-Protea may accept portable Aster definitions, a generic Aster adapter, or another compatible icon
-capability. Icon support should be injectable and optional unless a concrete component contract
-requires otherwise.
+Future Protea icon support could accept portable Aster definitions or another compatible icon
+capability. The Icon component and provider integration remain proposed. Basic components keep
+icon support optional.
 
 ```text
 Protea ----> optional Aster public capability
 Aster -X-> Protea
 ```
 
-A basic component must not acquire Aster merely because both projects belong to Garden.
-
 ## Other optional integrations
 
-Future motion, styling, design-token, or other Garden projects may enhance Protea through explicit
-public integrations. A future motion system may animate Protea components without becoming part of
-their behavioural identity or a mandatory core dependency.
-
-Core component behaviour must remain functional without animation or optional visual integrations
-and should preserve accessibility, server rendering where applicable, testability, and bundle
-isolation.
+Reusable native host bindings, optional design tokens, styles and default templates are future
+work. A future host may also use [Parnassia](../parnassia/index.md) for motion through the
+[ecosystem integration boundary](../../ecosystem.md#dependency-direction). Protea owns logical
+component behaviour while an integration owns its presentation and motion.
 
 ## Flora relationship
 
@@ -104,15 +93,9 @@ Protea may provide a Flora plugin for component-oriented commands such as catalo
 project integration, component generation, themes, or tokens. The plugin owns Protea semantics;
 Flora owns generic command hosting and effects.
 
-```text
-protea add button
-flora protea add button
-```
-
-The exact commands, package names, and integration effects remain proposed until Protea defines
-their product contracts.
+The plugin, command surface and integration effects remain proposals.
 
 ## Versioning
 
-Protea versions independently from Lilium, Aster, Flora, and future Garden motion tooling.
+Protea versions independently from Lilium, Aster, Parnassia and Flora.
 Framework adapters and optional integrations declare their supported dependency ranges explicitly.

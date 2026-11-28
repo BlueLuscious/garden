@@ -89,9 +89,9 @@ Project Flora plugin               ----> project public commands + Flora public 
 An adapter depends on public contracts from the products it connects. The foundational product
 must not acquire a reverse dependency merely to support an adapter.
 
-A Protea host may use values sampled by Parnassia for a component's presentation. Protea retains
-ownership of component behaviour and accessibility. Motion remains optional for the component
-model.
+A Protea host may use values sampled by Parnassia for a component's presentation. Protea owns
+the component behaviour contracts. The host owns interaction and accessibility for its concrete
+presentation. Motion remains optional for the component model.
 
 ## Integration forms
 

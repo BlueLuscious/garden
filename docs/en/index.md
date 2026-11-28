@@ -16,7 +16,7 @@ Policy acceptance is distinct from product adoption and automated enforcement.
 | Project | Role | Current architectural status |
 | --- | --- | --- |
 | [Lilium](products/lilium/index.md) | Frontend framework | Active project with evolving architecture. |
-| [Protea](products/protea/index.md) | UI component library | Active product direction with evolving architecture. |
+| [Protea](products/protea/index.md) | UI component library | Active project with private Core and Components implemented in development source. Reusable host packages and cross-product integrations remain proposed. |
 | [Aster](products/aster/index.md) | Portable icon platform | Active project with published Core, Icons, SVG and CLI packages, plus private Import. |
 | [Parnassia](products/parnassia/index.md) | Host-agnostic animation library | Accepted product direction. Package names, contracts and implementation remain proposed. |
 | [Flora](products/flora/index.md) | Headless multi-ecosystem CLI platform | Accepted product direction; implementation and plugin ABI remain future work. |

@@ -14,8 +14,8 @@ language, and relationship between this registry and product-owned species regis
 -   **Assigned Project:** Frontend framework
 -   **Taxonomic Rank:** Genus
 -   **Family:** Liliaceae
--   **Reference Species Count:** Approximately 100
--   **Taxonomic Reference:** [Kew Plants of the World Online](https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A30009317-2/general-information)
+-   **Reference Species Count:** 124 accepted species
+-   **Taxonomic Reference:** [Kew Plants of the World Online](https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A30009317-2)
 -   **Meaning:** Foundation, persistence, emergence and structured growth.
 -   **Suitable For:** Frontend framework, foundational application platform.
 -   **Reason:** *Lilium* grows from a persistent bulb composed of overlapping
@@ -24,7 +24,8 @@ language, and relationship between this registry and product-owned species regis
     and template composition, rendering, scheduling, lifecycle, context,
     routing, and compiler or source-language capabilities when implemented --
     support the applications built above them while remaining distinct from
-    those applications.
+    those applications. See the
+    [botanical description](https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A30009317-2/general-information).
 -   **Branding:** Short, scientific, memorable and appropriate for a
     software product.
 -   **Species Mapping:** [Lilium Species Registry](../products/lilium/species-registry.md)
