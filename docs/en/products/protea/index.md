@@ -82,10 +82,10 @@ Aster -X-> Protea
 
 ## Other optional integrations
 
-Reusable native host bindings, optional design tokens, styles and default templates are future
-work. A future host may also use [Parnassia](../parnassia/index.md) for motion through the
-[ecosystem integration boundary](../../ecosystem.md#dependency-direction). Protea owns logical
-component behaviour while an integration owns its presentation and motion.
+A separate package for native host bindings remains a proposal, alongside optional design tokens,
+styles and default templates. A future host may use [Parnassia](../parnassia/index.md) for motion
+through the [ecosystem integration boundary](../../ecosystem.md#dependency-direction). Protea
+owns logical component behaviour while an integration owns its presentation and motion.
 
 ## Flora relationship
 
