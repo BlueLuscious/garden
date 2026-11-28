@@ -33,10 +33,9 @@ Aster owns:
 | [`@luscious-garden/aster-cli`](https://github.com/BlueLuscious/aster/tree/master/docs/en/packages/cli) | Command composition and standalone hosting. | Public; published. |
 | [`@luscious-garden/aster-import`](https://github.com/BlueLuscious/aster/tree/master/docs/en/packages/import) | Adoption of acquired external sources. | Private workspace package. |
 
-Aster's [12 October 2026 publication record](https://github.com/BlueLuscious/aster/blob/08dca1d50cf48bfe68795e300fc054c4a8c86b66/docs/en/project/publications/2026-10-12.md)
-records the stable public-package combination verified on that date. Package histories and
-publication records own released versions, migrations and registry evidence; the current-source
-guides may describe later changes. Private Import is not part of that published combination.
+Aster's [publication records](https://github.com/BlueLuscious/aster/blob/master/docs/en/project/publications/index.md)
+document verified public package combinations and the registry channels observed on each date.
+The linked package histories cover version-specific changes and migrations.
 
 ## Current visual baseline
 

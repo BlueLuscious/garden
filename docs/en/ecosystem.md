@@ -30,7 +30,8 @@ This document owns product relationships; product documentation owns implemented
 
 Every major project must remain useful on its own. Lilium must not require Protea or Aster. Protea
 must not exist merely as Lilium's internal component package. Aster must not require a framework or
-UI library. Flora must not become an application runtime dependency.
+UI library. Parnassia's motion model remains independent of UI libraries, frameworks and renderers.
+Flora must not become an application runtime dependency.
 
 ### Public integration boundaries
 
@@ -52,37 +53,45 @@ justified only when it has independent value, evolution, versioning, and integra
 
 ```text
 Garden
-|-- Lilium   Frontend framework
-|-- Protea   UI components
-|-- Aster    Portable icons
-`-- Flora    Headless CLI platform
+|-- Lilium      Frontend framework
+|-- Protea      UI components
+|-- Aster       Portable icons
+|-- Parnassia   Host-agnostic animation library
+`-- Flora       Headless CLI platform
 ```
 
-Lilium, Protea, and Aster are active product projects. Flora has an accepted identity and role, but
-its implementation, package layout, and plugin ABI are not yet established product contracts.
+Lilium, Protea, and Aster are active product projects. [Parnassia](products/parnassia/index.md) and
+[Flora](products/flora/index.md) have accepted identities and roles. Their implementation and
+concrete package contracts remain proposed.
 
 Protea's product identity is the UI component library as a whole. Framework-neutral or headless
 foundations are internal architectural layers, not a restriction of the product to headless UI.
 
 ## Dependency direction
 
-The accepted dependency boundaries are shown below. Optional adapters and Flora integrations
-describe permitted compositions, not evidence of implemented or published integrations.
+The accepted dependency boundaries are shown below. Optional adapters, motion integrations and
+Flora integrations describe permitted future compositions.
 
 ```text
-Lilium  -X-> Protea
-Lilium  -X-> Aster
-Aster   -X-> Protea
-Aster   -X-> Lilium core runtime
+Lilium    -X-> Protea
+Lilium    -X-> Aster
+Aster     -X-> Protea
+Aster     -X-> Lilium core runtime
+Parnassia -X-> Protea or a framework runtime
 
-Protea                ----> optional Aster public capability
-Protea Lilium adapter ----> Protea public contracts + Lilium public contracts
-Aster Lilium adapter  ----> Aster public contracts + Lilium public contracts
-Project Flora plugin  ----> project public commands + Flora public contracts
+Protea                             ----> optional Aster public capability
+Protea Lilium adapter              ----> Protea public contracts + Lilium public contracts
+Aster Lilium adapter               ----> Aster public contracts + Lilium public contracts
+Optional Protea motion integration ----> Protea public contracts + Parnassia public contracts
+Project Flora plugin               ----> project public commands + Flora public contracts
 ```
 
 An adapter depends on public contracts from the products it connects. The foundational product
 must not acquire a reverse dependency merely to support an adapter.
+
+A Protea host may use values sampled by Parnassia for a component's presentation. Protea owns
+the component behaviour contracts. The host owns interaction and accessibility for its concrete
+presentation. Motion remains optional for the component model.
 
 ## Integration forms
 
@@ -105,15 +114,28 @@ dependency model, not an installation or support matrix:
 Lilium
 Protea
 Aster
+Parnassia
 Flora
 Lilium + Protea
 Lilium + Aster
 Protea + Aster
 Lilium + Protea + Aster
+Protea + optional Parnassia through a host motion integration
 Flora + any explicit project plugin
 ```
 
 No composition is the mandatory definition of Garden.
+
+## Future authoring platform
+
+Garden's proposed authoring platform would let people create, organise and share icons,
+icon collections, components and animations through a frontend. Users could keep their work
+private or make it public.
+
+Each product retains authority over its own domain representations and validation. The platform
+would own stored resource records, ownership, visibility and access. Editor and preview
+integrations would use the relevant product's public boundaries. For motion previews, the host
+would supply time to Parnassia and apply the returned values to its chosen target.
 
 ## Repository and versioning model
 
@@ -126,6 +148,7 @@ BlueLuscious/
 |-- lilium/
 |-- protea/
 |-- aster/
+|-- parnassia/   proposed independent product repository
 `-- flora/       when independent implementation evidence justifies extraction
 ```
 
