@@ -13,13 +13,13 @@ Policy acceptance is distinct from product adoption and automated enforcement.
 
 ## Projects
 
-| Project | Role | Current architectural status |
+| Project | Role | Ecosystem status |
 | --- | --- | --- |
-| [Lilium](products/lilium/index.md) | Frontend framework | Active project with evolving architecture. |
-| [Protea](products/protea/index.md) | UI component library | Active project with private Core and Components implemented in development source. Reusable host packages and cross-product integrations remain proposed. |
-| [Aster](products/aster/index.md) | Portable icon platform | Active project with published Core, Icons, SVG and CLI packages, plus private Import. |
-| [Parnassia](products/parnassia/index.md) | Host-agnostic animation library | Accepted product direction. Package names, contracts and implementation remain proposed. |
-| [Flora](products/flora/index.md) | Headless multi-ecosystem CLI platform | Accepted product direction; implementation and plugin ABI remain future work. |
+| [Lilium](products/lilium/index.md) | Frontend framework | Active product. |
+| [Protea](products/protea/index.md) | UI component library | Active product. |
+| [Aster](products/aster/index.md) | Portable icon platform | Active product. |
+| [Parnassia](products/parnassia/index.md) | Host-agnostic animation library | Accepted product direction. |
+| [Flora](products/flora/index.md) | Headless multi-ecosystem CLI platform | Accepted product direction. |
 
 The [Garden ecosystem](ecosystem.md) defines the principles shared by these projects.
 
@@ -31,23 +31,30 @@ product-owned CI.
 
 ## Authority boundary
 
-This book may state:
-
-- why a Garden project exists;
-- what broad responsibility it owns;
-- which dependencies and integrations are allowed;
-- which project owns an adapter or plugin;
-- which cross-project decisions are accepted, provisional, or deferred.
-
 Shared engineering and contribution requirements belong to the [project rules](project-rules.md).
 Product repositories reference that authority and retain their compatible additions and approved
-exceptions at the owning product; reciprocal links preserve each subject's owner.
+exceptions at the owning product.
 
-This book must not duplicate package contracts, installation instructions, runtime workflows,
-diagnostic tables, release procedures, or source-level implementation details. Those belong to
-the relevant project and package documentation. Aster's
-[package documentation](https://github.com/BlueLuscious/aster/tree/master/docs/en/packages)
-remains authoritative for implemented Aster behaviour.
+### Writing Garden documentation
+
+Apply the [shared documentation rules](project-rules.md#documentation-and-publication) to all
+documentation authored in the Garden repository. Develop each subject at its owning page and
+link to it from summaries and related pages. Use the [status language](#status-language) when
+describing ecosystem decisions and proposals.
+
+### Product profiles
+
+The book records each product's purpose, responsibilities and integration boundaries. Its
+profiles identify who owns an adapter or plugin and the status of the relevant ecosystem
+decisions. A profile can summarise the main packages, layers or capabilities that explain
+how the product is organised and used. Update the profile when the role, boundaries or
+structure it describes change.
+
+Product documentation owns feature catalogues, exact package dependencies and exports, APIs,
+usage examples, implementation details and releases. Link to the documentation entry point for
+general orientation. When the profile names a package with its own guide, a direct link lets the
+reader explore that package's contracts and usage. Use the
+[cross-project link policy](project-rules.md#cross-project-links) for these references.
 
 ## Status language
 
