@@ -19,9 +19,7 @@ Flora exists to prevent every Garden project from rebuilding generic CLI infrast
 preserving independent product executables and ownership.
 
 Independent product executables and a future Flora composition should be able to invoke the same
-project-owned command capability. Aster's
-[CLI guide](https://github.com/BlueLuscious/aster/tree/master/docs/en/packages/cli) owns its actual
-commands and invocation syntax. No composed Flora invocation is established here.
+project-owned command capability.
 
 The executable identity belongs to each composition. Flora owns generic hosting; the project
 plugin owns domain semantics.
@@ -92,25 +90,12 @@ plugin contract and its own project's public command boundary.
 
 ## Aster integration
 
-Aster already provides host-neutral command composition within `@luscious-garden/aster-cli`,
-alongside its standalone `aster` executable. Its
-[product-owned CLI authority](https://github.com/BlueLuscious/aster/tree/master/docs/en/packages/cli)
-describes its implemented boundaries. A future split is conditional:
+A future adapter could give Flora access to [Aster](../aster/index.md) commands through public
+contracts. Aster owns the command behaviour and its independent CLI. Flora would route the
+`aster` namespace and supply the capabilities needed to run those commands.
 
-```text
-Aster structured commands ----> Aster domain operations and plans
-Standalone Aster CLI ---------> structured commands + catalogue + Node host
-Aster Flora adapter ----------> structured commands + Flora public contracts
-```
-
-The proposed separation does not establish additional packages. Aster's
-[extraction proposal](https://github.com/BlueLuscious/aster/blob/master/docs/en/future-capabilities.md#command-set-extraction-and-flora-integration)
-owns its conditional package direction. Eventual public package names use the
-[Garden publication scope](../../project-rules.md#dependencies-and-distribution); suffixes and
-boundaries remain provisional.
-
-Flora would route the `aster` namespace and provide host capabilities. It would not import Aster
-implementation paths or duplicate Aster command behaviour.
+Aster's [integration proposal](https://github.com/BlueLuscious/aster/blob/master/docs/en/future-capabilities.md#command-set-extraction-and-flora-integration)
+records the conditions for sharing its command set with another host.
 
 ## Progressive implementation
 
