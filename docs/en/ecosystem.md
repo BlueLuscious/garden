@@ -60,17 +60,18 @@ Garden
 `-- Flora       Headless CLI platform
 ```
 
-Lilium, Protea, and Aster are active product projects. [Parnassia](products/parnassia/index.md) and
-[Flora](products/flora/index.md) have accepted identities and roles. Their implementation and
-concrete package contracts remain proposed.
+Lilium, Protea and Aster are active products. [Parnassia](products/parnassia/index.md) and
+[Flora](products/flora/index.md) have accepted identities and roles. Their profiles record the
+proposed designs and the decisions still to be made.
 
 Protea's product identity is the UI component library as a whole. Framework-neutral or headless
 foundations are internal architectural layers, not a restriction of the product to headless UI.
 
 ## Dependency direction
 
-The accepted dependency boundaries are shown below. Optional adapters, motion integrations and
-Flora integrations describe permitted future compositions.
+The diagram records accepted dependency boundaries. Optional adapters, motion integrations and
+Flora plugins illustrate permitted compositions. Each product documents its implementation and
+compatibility.
 
 ```text
 Lilium    -X-> Protea

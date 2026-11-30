@@ -147,10 +147,66 @@ Use native `#` members for private JavaScript runtime state and behaviour. Use T
 defined inheritance extension points. These are distinct responsibilities, not interchangeable
 privacy spellings.
 
-Use semicolons consistently. Each product declares the rest of its concrete source-formatting
-configuration and the files it owns. Use appropriate lint and formatting checks to reinforce the
-accepted style, and state their actual coverage. Widening a formatter's scope requires a reviewed
-baseline and generated/fixture boundaries; writing a rule does not introduce that gate.
+Use semicolons consistently.
+
+#### Source spacing
+
+Apply this convention to hand-authored TypeScript and JavaScript in packages, tooling, examples
+and tests.
+
+- Indent by two spaces per level. Indent multiline contents one level deeper and align closing
+  delimiters with the constructs they close.
+- Use one blank line after the import group, between independent top-level declarations or
+  methods, and between distinct steps within an operation. Keep related statements together
+  and keep block edges and continuations such as `else` and `catch` free of padding.
+- Keep each JSDoc block immediately above its declaration. Write contract properties
+  consecutively, including properties with different responsibilities. Follow the
+  [JSDoc requirements](#jsdoc-requirements) for the contents of each block.
+
+Preserve whitespace-sensitive literals, embedded programs and fixture payloads. Follow the
+[producer ownership rules](#producers-and-ownership) for generated files.
+
+The function keeps trimming and validation together. A blank line separates them from preparing
+and returning the display label.
+
+```ts
+import { capitalise } from "./capitalise.js";
+
+/**
+ * @description Prepares a panel label for display.
+ * @param value - Label supplied by the caller.
+ * @returns The display label.
+ * @throws {RangeError} If the label is empty after trimming.
+ */
+export function formatPanelLabel(value: string): string {
+  const label = value.trim();
+  if (label.length === 0) {
+    throw new RangeError("The panel label must not be empty.");
+  }
+
+  const displayLabel = capitalise(label);
+  return displayLabel;
+}
+```
+
+The identifier and dimensions are consecutive properties of `PanelMeasurement`.
+
+```ts
+/** @description Identifies a panel and records its measured dimensions. */
+export interface PanelMeasurement {
+  /** @description Stable panel identifier. */
+  readonly id: string;
+  /** @description Measured width in pixels. */
+  readonly width: number;
+  /** @description Measured height in pixels. */
+  readonly height: number;
+}
+```
+
+Use appropriate lint and formatting checks to reinforce the accepted style. Each product
+documents its concrete source-formatting configuration, the files it owns and the actual coverage
+of those checks. Review source spacing manually where the checks leave gaps. Widen formatter
+coverage only after reviewing the baseline and the boundaries for generated files and fixtures.
 
 ## Data, validation and effects
 

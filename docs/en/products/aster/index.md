@@ -1,54 +1,32 @@
 # Aster
 
-Status: **Active project; public packages published; source development continues**
+Status: **Active product**
 
-Aster is Garden's portable icon platform. It owns portable icon and collection definitions,
-curated artwork, standalone SVG rendering and explicit catalogue workflows. Optional source
-adoption remains a private capability.
+Aster is Garden's portable icon platform.
 
-The [Aster package documentation](https://github.com/BlueLuscious/aster/tree/master/docs/en/packages)
-owns implemented APIs, package boundaries and workflows. Its
-[source and published-version guidance](https://github.com/BlueLuscious/aster/blob/master/docs/en/index.md#source-and-published-versions)
-distinguishes current guides from released behaviour; later source changes must not be attributed
-automatically to a registry installation.
+[Aster's documentation](https://github.com/BlueLuscious/aster/blob/master/docs/en/index.md)
+covers its packages, collections and workflows.
 
 ## Responsibility
 
-Aster owns:
+Aster separates immutable icon and collection definitions from the tools that author, render and
+inspect them. Applications can work with portable definitions, curated artwork and standalone SVG
+independently of Aster's CLI and Garden frameworks.
 
-- portable, target-independent icon and collection definitions;
-- immutable construction, validation and domain identity;
-- canonical TypeScript-first artwork and collection membership;
-- standalone framework-independent SVG rendering;
-- optional private adoption of acquired external sources;
-- host-neutral command composition and a standalone CLI.
+## Package responsibilities
 
-## Current package boundary
+| Package | Responsibility |
+| --- | --- |
+| [`@luscious-garden/aster-core`](https://github.com/BlueLuscious/aster/blob/master/docs/en/packages/core/index.md) | Constructs and validates portable icon and collection definitions. |
+| [`@luscious-garden/aster-icons`](https://github.com/BlueLuscious/aster/blob/master/docs/en/packages/icons/index.md) | Distributes curated artwork and provides catalogue discovery. |
+| [`@luscious-garden/aster-svg`](https://github.com/BlueLuscious/aster/blob/master/docs/en/packages/svg/index.md) | Renders portable definitions as standalone SVG. |
+| [`@luscious-garden/aster-cli`](https://github.com/BlueLuscious/aster/blob/master/docs/en/packages/cli/index.md) | Composes catalogue commands and provides the standalone `aster` executable. |
+| [`@luscious-garden/aster-import`](https://github.com/BlueLuscious/aster/blob/master/docs/en/packages/import/index.md) | Private workspace package for adopting acquired artwork into portable definitions. |
 
-| Package | Ecosystem responsibility | Distribution |
-| --- | --- | --- |
-| [`@luscious-garden/aster-core`](https://github.com/BlueLuscious/aster/tree/master/docs/en/packages/core) | Portable definitions and construction. | Public; published. |
-| [`@luscious-garden/aster-icons`](https://github.com/BlueLuscious/aster/tree/master/docs/en/packages/icons) | Canonical artwork and discovery. | Public; published. |
-| [`@luscious-garden/aster-svg`](https://github.com/BlueLuscious/aster/tree/master/docs/en/packages/svg) | Standalone SVG rendering. | Public; published. |
-| [`@luscious-garden/aster-cli`](https://github.com/BlueLuscious/aster/tree/master/docs/en/packages/cli) | Command composition and standalone hosting. | Public; published. |
-| [`@luscious-garden/aster-import`](https://github.com/BlueLuscious/aster/tree/master/docs/en/packages/import) | Adoption of acquired external sources. | Private workspace package. |
-
-Aster's [publication records](https://github.com/BlueLuscious/aster/blob/master/docs/en/project/publications/index.md)
-document verified public package combinations and the registry channels observed on each date.
-The linked package histories cover version-specific changes and migrations.
-
-## Current visual baseline
-
-Amellus is Aster's active foundational collection. Its
-[collection authority](https://github.com/BlueLuscious/aster/tree/master/docs/en/collections/amellus)
-owns curatorial identity, provenance, visual rules and acceptance, and links the product-owned
-membership and distribution authorities. Collection lifecycle is separate from package publication.
-
-## Authoring and rendering
-
-Portable definitions remain usable without the CLI, ingestion services or a Garden framework.
-The product-owned package guides linked above own authoring, rendering and adoption workflows,
-as well as the internal dependency graph.
+The [package guide](https://github.com/BlueLuscious/aster/blob/master/docs/en/packages/index.md)
+owns the package set, dependency graph and links to API and workflow guides. The
+[publication records](https://github.com/BlueLuscious/aster/blob/master/docs/en/project/publications/index.md)
+identify verified releases.
 
 ## Lilium and Protea relationships
 
@@ -66,18 +44,9 @@ how to accept icons; Aster remains usable independently and owns no Protea-speci
 
 ## Flora relationship
 
-Aster separates host-neutral command composition from its private standalone Node shell within
-`@luscious-garden/aster-cli`. Its `aster` executable remains independently usable.
-
-[Command-set extraction and Flora integration](https://github.com/BlueLuscious/aster/blob/master/docs/en/future-capabilities.md#command-set-extraction-and-flora-integration)
-remain a product-owned conditional proposal. Command-set extraction requires a real independent
-consumer. A Flora adapter additionally requires a stable public plugin boundary and a demonstrated
-integration. Neither the separate command package nor the Flora adapter is implemented.
-
-A standalone host or future Flora host would present or publish Aster plans through explicit
-capabilities. Process and filesystem authority remain outside the command domain. Aster's
-[Shell guide](https://github.com/BlueLuscious/aster/blob/master/docs/en/packages/cli/shell/index.md)
-owns current invocation syntax; Garden does not establish a composed Flora command contract.
+Aster owns its catalogue commands and standalone CLI. The
+[proposed Flora integration](../flora/index.md#aster-integration) would let a Flora host reuse
+Aster's command capabilities through public contracts.
 
 ## Versioning
 
@@ -86,6 +55,10 @@ with the public contracts they consume. Artwork additions, package changes and f
 do not require synchronised Garden versions.
 
 ## Botanical collection identity
+
+Amellus is Aster's foundational icon collection. The
+[Amellus guide](https://github.com/BlueLuscious/aster/blob/master/docs/en/collections/amellus/index.md)
+covers its visual language, provenance and membership.
 
 The [Garden Genus Registry](../../registry/genera.md#aster) owns the product assignment; the
 [Aster Species Registry](species-registry.md) owns its botanical collection assignments. Botanical
