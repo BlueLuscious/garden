@@ -22,7 +22,7 @@ justified behavioural or structural variants. Presentation can vary independentl
 and inheritance follow the
 [shared architecture rules](../../project-rules.md#responsibilities-layers-and-dependencies).
 
-[Sidebar's current model](https://github.com/BlueLuscious/protea/blob/master/docs/en/packages/components/components/sidebar/index.md#supported-cases-and-independent-axes)
+[Sidebar's current model](https://github.com/BlueLuscious/protea/blob/master/docs/en/packages/components/families/sidebar/index.md#supported-cases-and-independent-axes)
 represents changeable logical presence. A host can position the region as fixed or floating and
 apply its own visibility and interaction policy. Both positions are compatible with a region that
 opens and closes. A permanently present region remains a separate design case.
@@ -36,7 +36,7 @@ private and unpublished.
 | Package | Implemented responsibility |
 | --- | --- |
 | `@luscious-garden/protea-core` | Definition-based component construction, independent lifetimes and cleanup. |
-| `@luscious-garden/protea-components` | Headless Button, Modal, Select, Sidebar, Switch and Tabs models. It also provides reusable activation, opening and checked-state capabilities. |
+| `@luscious-garden/protea-components` | Headless Accordion, Button, Modal, Select, Sidebar, Switch and Tabs models. Reusable capabilities cover activation, individual and exclusive opening, checked state and determinate progress. |
 
 Protea's [local web example](https://github.com/BlueLuscious/protea/blob/master/examples/web/README.md)
 connects the models to native HTML. Its bindings and interaction evidence are scoped to the
