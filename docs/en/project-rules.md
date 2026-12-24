@@ -160,10 +160,12 @@ and tests.
   between distinct steps within an operation. Keep related statements together and keep block
   edges and continuations such as `else` and `catch` free of padding.
 - Keep consecutive data members together in contracts, classes and object literals. This includes
-  callbacks and function or constructor references held as configuration or dependencies.
+  callbacks and function or constructor references held as configuration or dependencies. Group
+  getters that supply configuration values in an options object with its other data members.
 - Use one blank line between distinct operations and at transitions between data members and
   operations. Apply this rule to methods, callable operation properties, bound operation fields,
-  constructors and accessor implementations. Keep overloads of the same operation together.
+  constructors and accessors exposed by a runtime surface. Keep overloads of the same operation
+  together.
 - Keep each JSDoc block immediately above its declaration. Place any separating blank line
   before the JSDoc block. Follow the [JSDoc requirements](#jsdoc-requirements) for its contents.
 
@@ -237,22 +239,31 @@ export class StoredValue {
 }
 ```
 
-The object literal groups its identifying data and separates the method.
+The options getter supplies a configuration value and stays adjacent to `id`. The runtime
+object separates its `read` operation from the options field.
 
 ```ts
-/** @description Provides an example value. */
+/** @description Provides a value from its options. */
 export const exampleValueSource = {
-  /** @description The identifier for this source. */
-  id: "example",
-  /** @description The label shown for this source. */
-  label: "Example",
+  /** @description Configuration for this source. */
+  options: {
+    /** @description The identifier for this source. */
+    id: "example",
+    /**
+     * @description Supplies the value configured for the source.
+     * @returns The configured value.
+     */
+    get value(): string {
+      return "ready";
+    },
+  },
 
   /**
-   * @description Reads the example value.
-   * @returns The example value.
+   * @description Reads the configured value.
+   * @returns The source value.
    */
   read(): string {
-    return "ready";
+    return this.options.value;
   },
 };
 ```
