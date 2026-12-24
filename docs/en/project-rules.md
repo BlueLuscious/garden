@@ -156,12 +156,16 @@ and tests.
 
 - Indent by two spaces per level. Indent multiline contents one level deeper and align closing
   delimiters with the constructs they close.
-- Use one blank line after the import group, between independent top-level declarations or
-  methods, and between distinct steps within an operation. Keep related statements together
-  and keep block edges and continuations such as `else` and `catch` free of padding.
-- Keep each JSDoc block immediately above its declaration. Write contract properties
-  consecutively, including properties with different responsibilities. Follow the
-  [JSDoc requirements](#jsdoc-requirements) for the contents of each block.
+- Use one blank line after the import group, between independent top-level declarations and
+  between distinct steps within an operation. Keep related statements together and keep block
+  edges and continuations such as `else` and `catch` free of padding.
+- Keep consecutive data members together in contracts, classes and object literals. This includes
+  callbacks and function or constructor references held as configuration or dependencies.
+- Use one blank line between distinct operations and at transitions between data members and
+  operations. Apply this rule to methods, callable operation properties, bound operation fields,
+  constructors and accessor implementations. Keep overloads of the same operation together.
+- Keep each JSDoc block immediately above its declaration. Place any separating blank line
+  before the JSDoc block. Follow the [JSDoc requirements](#jsdoc-requirements) for its contents.
 
 Preserve whitespace-sensitive literals, embedded programs and fixture payloads. Follow the
 [producer ownership rules](#producers-and-ownership) for generated files.
@@ -189,18 +193,68 @@ export function formatPanelLabel(value: string): string {
 }
 ```
 
-The identifier and dimensions are consecutive properties of `PanelMeasurement`.
+`ValueSource` groups the identifier and label. The callable `read` property exposes an operation.
 
 ```ts
-/** @description Identifies a panel and records its measured dimensions. */
-export interface PanelMeasurement {
-  /** @description Stable panel identifier. */
+/** @description Identifies a source and reads its value. */
+export interface ValueSource {
+  /** @description The identifier for this source. */
   readonly id: string;
-  /** @description Measured width in pixels. */
-  readonly width: number;
-  /** @description Measured height in pixels. */
-  readonly height: number;
+  /** @description The label shown for this source. */
+  readonly label: string;
+
+  /**
+   * @description Reads the source value.
+   * @returns The source value.
+   */
+  readonly read: () => string;
 }
+```
+
+`StoredValue` groups its fields and separates the accessor and the bound read operation.
+
+```ts
+/** @description Holds a value and its label. */
+export class StoredValue {
+  /** @description The label shown for the value. */
+  readonly #label = "Example";
+  /** @description The stored value. */
+  readonly #value = "ready";
+
+  /**
+   * @description Reads the label.
+   * @returns The value label.
+   */
+  get label(): string {
+    return this.#label;
+  }
+
+  /**
+   * @description Reads the stored value.
+   * @returns The stored value.
+   */
+  readonly read = (): string => this.#value;
+}
+```
+
+The object literal groups its identifying data and separates the method.
+
+```ts
+/** @description Provides an example value. */
+export const exampleValueSource = {
+  /** @description The identifier for this source. */
+  id: "example",
+  /** @description The label shown for this source. */
+  label: "Example",
+
+  /**
+   * @description Reads the example value.
+   * @returns The example value.
+   */
+  read(): string {
+    return "ready";
+  },
+};
 ```
 
 Use appropriate lint and formatting checks to reinforce the accepted style. Each product
